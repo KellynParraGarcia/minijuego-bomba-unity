@@ -1,0 +1,4 @@
+repository "MiniJuego_Bomba/MiniJuego_Bomba@4672999535011@cloud"
+  path "/"
+    br "/main"
+    co "/main"
