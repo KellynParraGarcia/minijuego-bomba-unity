@@ -1,9 +1,15 @@
-using UnityEngine;
-using System.Collections;
+ using UnityEngine;
+ using UnityEngine.UI;
+ using TMPro;
+ using UnityEngine.SceneManagement;
+ using System.Collections;
 
 public class BombaComportamiento : MonoBehaviour
 {
-    AudioSource miAudio;
+    public GameObject gameOverText; 
+    public TMP_Text gameOverTMP;
+    public TMP_Text timerText;
+    AudioSource miAudio; 
     bool explotando = false;
     public AudioClip sonidoPaso;
     
@@ -18,6 +24,18 @@ public class BombaComportamiento : MonoBehaviour
         StartCoroutine(CambiarJugador());
         StartCoroutine(Explosion());
     }
+
+    void Update()
+{
+    tiempoExplosion -= Time.deltaTime;
+
+    timerText.text = "Explosion in: " + Mathf.Ceil(tiempoExplosion);
+
+    if (tiempoExplosion <= 0)
+    {
+        tiempoExplosion = 0;
+    }
+}
 
     IEnumerator CambiarJugador()
     {
@@ -42,9 +60,14 @@ public class BombaComportamiento : MonoBehaviour
 
         IEnumerator Explosion()
     {
-        yield return new WaitForSeconds(tiempoExplosion);
+        while (tiempoExplosion > 0)
+    {
+        yield return null;
+    }
 
         explotando = true;
+        gameOverTMP.color = new Color(1, 0, 0, 1);
+        Debug.Log("GAME OVER ACTIVADO");
         
         Debug.Log("Explosión 💥");
 
@@ -55,8 +78,9 @@ public class BombaComportamiento : MonoBehaviour
         // efecto visual de explosión
         transform.localScale *= 3f;
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(3f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
 }
