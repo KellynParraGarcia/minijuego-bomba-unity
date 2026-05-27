@@ -48,7 +48,7 @@ public class BombaComportamiento : MonoBehaviour
                 jugadorActual = (jugadorActual + 1) % jugadores.Length;
 
                 // sonido al pasar
-                AudioSource.PlayClipAtPoint(sonidoPaso, transform.position);
+                miAudio.PlayOneShot(sonidoPaso, 2f);
 
                 // crece la bomba
                 transform.localScale *= 1.1f;
